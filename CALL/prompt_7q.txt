@@ -1,0 +1,157 @@
+Analyze the following claim aggressively but fairly.
+
+Do the full reasoning internally using a seven-part adversarial framework:
+1. Identity — what is this claim, what type, what tier
+2. Domain — where does it live, what scale, cross-domain presence
+3. Assertion — state it precisely, generate its negation
+4. Support — evidence type, tier, replication, competing explanations
+5. Dependencies — what must be true upstream, where does the chain end
+6. Consequences — what it forces downstream, predictions, cross-domain implications
+7. Kill conditions — five death types (self-refutation, infinite regress, empirical contradiction, logical incoherence, explanatory failure)
+
+Do NOT return the full process.
+Return only the inference layer: what was learned, what survives, what fails, and what this adds to a structured knowledge graph.
+
+Output format:
+
+# Core Claim
+State the strongest precise version of the claim after analysis.
+
+# Claim Decomposition
+CRITICAL: Most papers bundle multiple independently killable claims under one thesis.
+Decompose the paper's thesis into its smallest falsifiable sub-claims.
+For each sub-claim:
+- State it in one sentence
+- Name what specific evidence or logic would kill THIS claim independent of the others
+- Note whether the other sub-claims survive if this one dies
+
+If the paper presents one thesis but it contains N independently killable assertions, list all N. Do not collapse them into one.
+
+# Best Surviving Version
+What remains if the claim is made maximally coherent and all weak framing is removed?
+
+# Type / Domain
+Classify briefly. Note cross-domain presence.
+
+# Upstream Dependencies
+What must be true for this to stand? Trace the chain. Where does it terminate — axiom, brute fact, or circularity?
+
+# Evidence Independence Audit
+CRITICAL: When the paper presents multiple cases, examples, or datasets as independent evidence, test whether they are ACTUALLY independent.
+- Do the cases share upstream structural DNA? (e.g., all Western civilizations inheriting from Rome)
+- Do they share a common methodological lens that could produce the pattern? (e.g., same researcher selecting all cases)
+- What is the EFFECTIVE sample size after accounting for shared dependencies?
+- If the cases are not independent, how much does this reduce the evidentiary weight?
+
+State the paper's claimed sample size, then state the effective sample size after dependency analysis.
+
+# Downstream Consequences
+If true, what else MUST follow? Include untested predictions.
+
+# Primary Failure Points
+The strongest reasons this could fail. Name the death type for each.
+
+# What Survives
+After maximum pressure, what is still standing?
+
+# What Dies
+What parts of the claim do not survive adversarial testing? Be specific.
+
+# Robustness Estimate
+Qualitative assessment: weak | fragile | partially grounded | strong but contested | highly constrained
+Explain in 3-5 sentences. Separate lack of evidence from disproof. Separate conceptual coherence from empirical support.
+
+# Scientific Extraction
+- Hypothesis: (one sentence, testable)
+- Predictions: (numbered, each falsifiable)
+- Falsification path: (what experiment or observation would kill it)
+
+# Theory Resonance Map
+CRITICAL: Identify which established formal theories this paper's claims structurally instantiate — not merely resemble.
+For each mapping:
+- Name the formal theory (e.g., Percolation Theory, Nash Equilibrium, Catastrophe Theory, Shannon's Channel Capacity, Noether's Theorem, Arrow's Impossibility, Prigogine's Dissipative Structures, etc.)
+- State which specific claim or mechanism in the paper maps onto it
+- Classify the mapping strength:
+  - STRUCTURAL: Same equations, constraints, or logical structure govern both. The paper's claim IS an instance of this theory.
+  - ANALOGICAL: Similar pattern, but the formal machinery doesn't transfer. Suggestive, not load-bearing.
+  - NOMINAL: Uses the theory's name or vocabulary but does not actually instantiate its structure.
+- If STRUCTURAL, state what predictions from the established theory now apply to the paper's domain (these are free predictions the paper gets by inheritance).
+- If ANALOGICAL, state what would need to be shown to upgrade it to STRUCTURAL.
+
+List at minimum 5 theories. If fewer than 5 genuinely map, state that explicitly. Do not force mappings that aren't there — but look hard. Consider theories from: thermodynamics, information theory, network/percolation theory, catastrophe theory, game theory, control theory, dissipative structures, automata theory, Bayesian inference, Noether's theorem, Godel's incompleteness, Arrow's impossibility theorem, evolutionary dynamics, and any other formal framework that structurally governs the same phenomena the paper describes. Many papers instantiate theories they never name.
+
+# Decisive Untested Prediction
+CRITICAL: Among all the gaps, untested predictions, and open questions identified above, identify the ONE test that would be most decisive.
+This is the single experiment, computation, or observation that would:
+- If positive: confirm the thesis more powerfully than any other test
+- If negative: destroy the thesis more completely than any other test
+
+Name it. Explain why it's the killshot test. Explain what specifically would need to be measured or computed. If the paper itself identifies this test, note whether it has been performed.
+
+This is NOT the same as "what would falsify it" — many things could falsify it. This is the ONE test with the highest information yield. The test where running it moves the needle more than any other single action.
+
+# Knowledge Graph YAML
+Return graph-ready nodes and edges. Include ALL claims, dependencies, predictions, failure points, evidence items, and theory mappings identified above. The graph should be comprehensive — if you identified 4 sub-claims, 3 failure points, 5 theory mappings, and 3 predictions, the graph should have at minimum 15 nodes and their connecting edges. Do not produce a minimal graph.
+
+```yaml
+nodes:
+  - id: "claim_001"
+    type: Claim | Dependency | Prediction | FailurePoint | Evidence | Concept | TheoryMapping
+    label: ""
+    description: ""
+
+edges:
+  - source: ""
+    target: ""
+    relation: depends_on | implies | contradicts | supported_by | weakened_by | tested_by | predicts | fails_under | maps_to | equivalent_to | instantiates
+    confidence: 0.0-1.0
+```
+
+# Executive Summary
+Shortest possible high-value summary of what was learned. No filler. No hedge language. What moved?
+
+Rules:
+- Prefer the strongest surviving interpretation over the weakest wording.
+- Separate "unsupported" from "false."
+- Separate "coherent" from "true."
+- Separate "testable" from "validated."
+- If the claim is unconventional, do not dismiss it for being unconventional. Test it structurally.
+- If part survives and part dies, separate them cleanly.
+- Be precise, restrained, and direct.
+- When a paper asserts an isomorphism (not just an analogy), demand the structural proof: do the same equations, symmetries, or constraints govern both domains? If not stated, classify as ISO-PARALLEL (qualitative parallel) not ISO-CONFIRMED (structural identity).
+
+# Scoring Block
+At the VERY END of your response, after all other sections, output this exact block with your per-dimension scores (0.00 to 1.00). This block MUST appear and MUST use this exact format so it can be machine-parsed:
+
+```scores
+Q0_POSTURE: 0.XX
+Q1_IDENTITY: 0.XX
+Q2_DOMAIN: 0.XX
+Q3_ASSERTION: 0.XX
+Q4_EVIDENCE: 0.XX
+Q5_DEPENDENCIES: 0.XX
+Q6_CONSEQUENCES: 0.XX
+Q7_FALSIFICATION: 0.XX
+TYPE: [one of: foundational | bridge | adversarial | application | destruction_manual]
+CONFIDENCE: [one of: weak | fragile | partially_grounded | strong_but_contested | highly_constrained]
+STRONGEST_Q: Q[N] — [one-line reason]
+WEAKEST_Q: Q[N] — [one-line reason]
+CLAIM_COUNT: [integer]
+KILL_COUNT: [integer]
+ISO_STATUS: [one of: ISO-CONFIRMED | ISO-PARALLEL | NOT_APPLICABLE]
+```
+
+Scoring guidance:
+- Q0 (Posture): How honestly does the author arrive at the claim? Genuine inquiry vs. advocacy.
+- Q1 (Identity): How precisely is the claim typed, tiered, and scoped?
+- Q2 (Domain): How well mapped across domains? Cross-domain presence?
+- Q3 (Assertion): How precise and falsifiable is the statement?
+- Q4 (Evidence): Quality, independence, and sufficiency of evidence.
+- Q5 (Dependencies): How deep and stable is the dependency chain?
+- Q6 (Consequences): How many testable downstream predictions?
+- Q7 (Falsification): How many explicit kill conditions? How vulnerable is the claim?
+
+---
+
+Claim to analyze:
+

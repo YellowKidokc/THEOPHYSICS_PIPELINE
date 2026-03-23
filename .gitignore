@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+CALL/config.txt
+CALL/input/
+CALL/output/
+OpenAI_DATA/
+*.db
+.env
+venv/
